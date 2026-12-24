@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments and local tooling
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated dataset split and training/prediction output
+/dataset/
+/runs/
+
+# Model checkpoints and exported model binaries
+*.pt
+*.onnx
+*.tflite
+*.torchscript
+*.engine
+*.mlpackage/
+*.mlmodel
