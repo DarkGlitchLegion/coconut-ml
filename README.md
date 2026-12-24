@@ -27,7 +27,7 @@ python -m pip install -r requirements.txt
 
 ## 2. Check the class names
 
-Open `data.yaml`. The label files use class IDs `0`, `1`, and `2`, but the original meaning of each ID is not included in this project. Replace the placeholder names with the correct labels, for example:
+Open `data.yaml`. The label files use class IDs `0`, `1`, and `2`. The current names are inferred from representative images: class `0` looks mature and brown, class `1` looks semi-mature and green/yellow, and class `2` looks young and green. Confirm this mapping with the dataset author if possible. If your annotations use different meanings, update the names to match, for example:
 
 ```yaml
 names:
@@ -36,7 +36,7 @@ names:
   2: green_coconut
 ```
 
-Those example names are only examples. Use the actual categories that match the annotations. Class IDs in each `.txt` label must match the order and IDs in `data.yaml`.
+Those example names are only examples. Use the actual categories that match the annotations. Class IDs in each `.txt` label must match the order and IDs in `data.yaml`. A model trained before changing `data.yaml` keeps its old embedded names; train again for the updated names to appear in prediction output.
 
 ## 3. Prepare the training and validation folders
 
@@ -119,8 +119,26 @@ python main.py predict path/to/photo.jpg --weights runs/<run-folder>/weights/bes
 
 Annotated output is saved under `runs/predictions/`. To adjust detection sensitivity, pass a confidence threshold from 0 to 1, for example `--conf 0.4`.
 
-## 7. Add more training data
+## 7. Improve the model with more examples
 
-For better results, add labeled images with varied lighting, camera angles, distances, backgrounds, and coconut stages. Put the images and matching YOLO `.txt` labels in the source folders used by `prepare-split` (`valid/images/` and `valid/labels/`), then regenerate the split with `--force` and train again. Keep a separate set of unseen images for a realistic final check.
+The model can mistake leaves and debris for coconuts if it has not seen enough examples of them. Add varied images from the places and camera angles where you plan to use the detector.
+
+Put each new image in `valid/images/` and create a matching `.txt` file in `valid/labels/`:
+
+```text
+valid/images/palm_with_coconuts.jpg
+valid/labels/palm_with_coconuts.txt
+```
+
+For an image that contains coconuts, put one YOLO label line in the `.txt` file for each coconut, with the correct class ID and bounding box. For an image that contains **no coconuts**, leave the matching `.txt` file completely empty. For example, `dry_leaves.jpg` should have a matching empty `dry_leaves.txt`. The image and label filenames must match exactly, apart from the file extension.
+
+Then regenerate the train/validation split and train again:
+
+```bash
+python main.py prepare-split --force
+python main.py train
+```
+
+Include both coconut images and background-only images with leaves, branches, and debris. Keep a separate set of unseen images or videos for a realistic final check.
 
 The current dataset is small, so use the first model as a baseline. The Python script runs on a computer; using the model with a phone camera requires exporting the checkpoint and integrating it into a mobile app.

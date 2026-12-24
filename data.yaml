@@ -2,9 +2,9 @@ path: dataset
 train: train/images
 val: valid/images
 
-# The current annotation files contain class IDs 0, 1, and 2.
-# Replace these placeholder names with the actual coconut categories in your data.
+# Maturity labels inferred from the appearance of representative labeled images.
+# Confirm these names with the dataset author if the original class list is available.
 names:
-  0: class_0
-  1: class_1
-  2: class_2
+  0: mature_coconut
+  1: semi_mature_coconut
+  2: young_coconut
