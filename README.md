@@ -121,7 +121,7 @@ Annotated output is saved under `runs/predictions/`. To adjust detection sensiti
 
 ## 7. Improve the model with more examples
 
-The model can mistake leaves and debris for coconuts if it has not seen enough examples of them. Add varied images from the places and camera angles where you plan to use the detector.
+The model can mistake leaves and debris for coconuts, or miss fruit on a whole tree, if it has not seen enough examples. Add varied images from the places and camera angles where you plan to use the detector, including whole-tree views with fruit at different distances.
 
 Put each new image in `valid/images/` and create a matching `.txt` file in `valid/labels/`:
 
@@ -130,7 +130,7 @@ valid/images/palm_with_coconuts.jpg
 valid/labels/palm_with_coconuts.txt
 ```
 
-For an image that contains coconuts, put one YOLO label line in the `.txt` file for each coconut, with the correct class ID and bounding box. For an image that contains **no coconuts**, leave the matching `.txt` file completely empty. For example, `dry_leaves.jpg` should have a matching empty `dry_leaves.txt`. The image and label filenames must match exactly, apart from the file extension.
+For an image that contains coconuts, draw a box around each visible coconut fruit and put one YOLO label line in the `.txt` file for each fruit, with the correct class ID. Do not draw one box around the whole tree. Include distant and partly hidden fruit when it can be labeled clearly. For an image that contains **no coconuts**, leave the matching `.txt` file completely empty. For example, `dry_leaves.jpg` should have a matching empty `dry_leaves.txt`. The image and label filenames must match exactly, apart from the file extension.
 
 Then regenerate the train/validation split and train again:
 
