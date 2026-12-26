@@ -119,6 +119,10 @@ python main.py predict path/to/photo.jpg --weights runs/<run-folder>/weights/bes
 
 Annotated output is saved under `runs/predictions/`. To adjust detection sensitivity, pass a confidence threshold from 0 to 1, for example `--conf 0.4`.
 
+Example prediction output:
+
+![Coconut detector prediction example](docs/images/prediction-example.jpg)
+
 ## 7. Improve the model with more examples
 
 The model can mistake leaves and debris for coconuts, or miss fruit on a whole tree, if it has not seen enough examples. Add varied images from the places and camera angles where you plan to use the detector, including whole-tree views with fruit at different distances.
